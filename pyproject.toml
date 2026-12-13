@@ -39,3 +39,6 @@ where = ["src"]
 [tool.autopep8]
 max_line_length = 110
 ignore = "E401"
+
+[tool.ruff]
+line-length = 110
