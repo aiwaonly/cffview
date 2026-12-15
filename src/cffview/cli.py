@@ -31,6 +31,8 @@ def main() -> None:
 
     parser.add_argument(
         "file_path",
+        nargs="?",
+        default=None,
         type=str,
         help="path to the input file",
     )
@@ -104,10 +106,19 @@ def main() -> None:
         const=True,
         default=False,
         metavar="TYPE",
-        help="plot data file; TYPE is one of 'out', 'xy', 'dat' (inferred from the file extension when omitted)",
+        help=(
+            "plot data file; TYPE is one of 'out', 'xy', 'dat' (inferred from the "
+            "file extension when omitted); a file path may be given instead of "
+            "TYPE (e.g. --plot data.xy)"
+        ),
     )
 
     args = parser.parse_args()
+
+    if args.file_path is None and isinstance(args.plot, str) and args.plot not in ('out', 'xy', 'dat'):
+        args.file_path, args.plot = args.plot, True
+    if args.file_path is None:
+        parser.error("the following arguments are required: file_path")
 
     args.file_path = sorted(glob.glob(args.file_path))[0] if glob.glob(args.file_path) else args.file_path
     if not args.file_path.endswith((".cas.h5", ".msh.h5")) and args.plot is False:

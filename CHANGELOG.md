@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `--plot` accepts the data file path directly (e.g. `cffview --plot data.xy`) without a separate positional `file_path`.
+
 ## [v0.6.1] - 2026-10-14
 
 ### Fixed
