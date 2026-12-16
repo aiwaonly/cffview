@@ -104,6 +104,8 @@ cffview case.cas.h5 --extract
 cffview case.cas.h5 --tui
 ```
 
+<img width="1483" height="762" alt="image" src="https://github.com/user-attachments/assets/8e8a3bab-d408-4802-bfdd-766536719bac" />
+
 解析出的设置会显示在终端 UI 中，而不是直接打印：左侧是算例结构的树，右侧是选中条目的 4 空格缩进 JSON。键名按嵌套层级着色，右侧面板的边框标题会显示当前条目的路径和键数量。
 
 | 按键 | 作用 |
