@@ -111,6 +111,8 @@ cffview case.cas.h5 --extract
 cffview case.cas.h5 --tui
 ```
 
+<img width="1483" height="762" alt="image" src="https://github.com/user-attachments/assets/eacfcfcf-a863-4ad4-901e-fea957843213" />
+
 The parsed settings are shown in a terminal UI instead of being printed: the case structure as a tree on the left, the selected entry as 4-space JSON on the right. Keys are coloured by nesting level, and the detail panel's border title shows the path and key count of the current entry.
 
 | Key | Action |
