@@ -124,6 +124,10 @@ cffview case.cas.h5 --tui
 
 [demo.webm](https://github.com/user-attachments/assets/8250a1ba-0dca-46f8-83a2-4fc5ea41bcfb)
 
+## 友情链接
+
+[QuickLook.Plugin.AFH5](https://github.com/aiwaonly/QuickLook.Plugin.AFH5): 一个用于预览 Ansys Fluent msh.h5 和 cas.h5 文件的 QuickLook 插件。
+
 ## 开源协议
 
 [BSD-3-Clause](LICENSE)

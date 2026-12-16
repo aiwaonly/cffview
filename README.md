@@ -131,6 +131,10 @@ Clicking an entry selects it, and toggles it as well when it has children; eithe
 
 [demo.webm](https://github.com/user-attachments/assets/8250a1ba-0dca-46f8-83a2-4fc5ea41bcfb)
 
+## Links
+
+[QuickLook.Plugin.AFH5](https://github.com/aiwaonly/QuickLook.Plugin.AFH5): A QuickLook plugin to preview Ansys Fluent msh.h5 and cas.h5 file.
+
 ## License
 
 [BSD-3-Clause](LICENSE)
