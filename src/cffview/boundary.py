@@ -359,6 +359,18 @@ class ToDictMixin:
             data.pop('q_dot', None)
             data.pop('material', None) if isinstance(self, Wall) else None
 
+    def _filter_fan(self, data: dict[str, str]) -> None:
+        if isinstance(self, Fan):
+            if data.get('profile_dp') == '#f':
+                data.pop('profile_dp', None)
+                data.pop('dp_profile', None)
+                if data.get('limit_range') == '#f':
+                    data.pop('v_min', None)
+                    data.pop('v_max', None)
+            else:
+                for key in ('average_dp', 'c', 'limit_range', 'v_min', 'v_max'):
+                    data.pop(key, None)
+
     def _filter_methods(self) -> list[str]:
         """All ``_filter_*`` methods in class-definition order (base to subclass)."""
         names: list[str] = []
@@ -787,6 +799,15 @@ class PorousJump(ToDictMixin):
 class Fan(ToDictMixin):
     name: str
     id_: str
+
+    dir: str = ''
+    average_dp: str = ''
+    c: str = ''
+    limit_range: str = ''
+    v_min: str = ''
+    v_max: str = ''
+    profile_dp: str = ''
+    dp_profile: str = ''
 
 
 @dataclass

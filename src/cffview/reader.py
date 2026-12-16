@@ -361,6 +361,18 @@ def _read_boundary(texts: CaseTexts) -> dict[Literal['boundary'], Any]:
                         value = f'{sel}/{expr}'
                     case [_, ['profile', sel, expr], *_]:
                         value = f'profile/{sel}/{expr}'
+                    case [_, ['polynomial', 'piecewise-linear', in_terms_of, *pairs_list], *_]:
+                        value = {
+                            f'piecewise-linear/{in_terms_of}': [f'{p[0]}, {p[2]}' for p in pairs_list]
+                        }
+                    case [_, ['polynomial', 'piecewise-polynomial', in_terms_of, *pairs_list], *_]:
+                        value = {
+                            f'piecewise-polynomial/{in_terms_of}': [', '.join(p) for p in pairs_list]
+                        }
+                    case [_, ['polynomial', in_terms_of, *values_list], *_]:
+                        value = {
+                            f'polynomial/{in_terms_of}': ', '.join(values_list)
+                        }
                     case ['source-terms', *source_terms_list]:
                         value = {}
                         for source_term in (st for st in source_terms_list if len(st) == 2):
