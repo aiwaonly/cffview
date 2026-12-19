@@ -41,14 +41,14 @@ cffview <文件> [选项]
 | `--extract` | 将原始 Scheme 设置导出到 `general.scm` / `boundary.scm` / `cortex.scm` |
 | `--plotmesh` | 使用 PyVista 交互式显示网格 |
 | `--plotdata` | 使用 PyVista 以交互方式绘制计算结果（可能无法打开数据文件，依赖 `vtkFLUENTCFFReader`） |
-| `-t`, `--tui` | 在终端 UI 中浏览解析出的设置（而非直接打印） |
+| `-t`, `--tui` | 在 TUI 中浏览解析出的设置 |
 | `--solver` | 求解器类型、时间类型、维度、精度、湍流模型、能量方程、辐射模型、重力等 |
-| `--mat [类型 ...]`, `--materials` | 材料属性（按材料类型 `fluid` / `solid` 分组）；参数可匹配材料类型或材料名（如 `--mat fluid`、`--mat air`） |
-| `--bd [类型 ...]`, `--boundary` | 边界条件设置；参数可匹配边界类型（`vi` 对应 `velocity-inlet`，单个词的边界类型用完整词）或边界名（如 `--bd vi wall po`、`--bd shadow`） |
+| `--mat [TYPE_OR_KEYWORDS ...]`, `--materials` | 材料属性（按材料类型 `fluid` / `solid` 分组）；参数可模糊匹配材料类型或材料名（如 `--mat fluid`、`--mat air`） |
+| `--bd [TYPE_OR_KEYWORDS ...]`, `--boundary` | 边界条件设置；参数可模糊匹配边界类型（`vi` 对应 `velocity-inlet`，单个词的边界类型用完整词）或边界名（如 `--bd vi wall po`、`--bd shadow`） |
 | `--interfaces` | 网格交界面设置 |
 | `--ne`, `--named-expressions` | 命名表达式 |
 | `--cff`, `--custom-field-functions` | 自定义场函数 |
-| `--units [关键字 ...]` | 显示修改过的单位（可按一个或多个关键字过滤；为空表示默认 SI 单位制） |
+| `--units [KEYWORDS ...]` | 显示修改过的单位（可按一个或多个关键字过滤；为空表示默认 SI 单位制） |
 | `--solution` | 离散格式、松弛因子等求解设置 |
 | `--rd`, `--report-definitions` | 报告定义 |
 | `--residuals` | 残差设置 |
@@ -65,8 +65,8 @@ cffview <文件> [选项]
 | `--xy-plot` | 后处理 xy 图配置 |
 | `--scene` | 后处理场景设置 |
 | `--parameters` | 输入/输出参数 |
-| `--save` | 将输出保存为 `<文件名>.json` (`文件名`可选，默认与输入文件相同) |
-| `--plot [out\|xy\|dat]` | 绘制数据文件；不带 `TYPE` 时按文件扩展名推断 |
+| `--save [OUTPUT_FILE_NAME]` | 将输出保存为 `OUTPUT_FILE_NAME.json` (`OUTPUT_FILE_NAME`可选，默认与输入文件相同) |
+| `--plot [out\|xy\|dat]` | 绘制数据文件；不带 `FILE_TYPE` 时按文件扩展名推断 |
 
 多个选项可以自由组合。算例设置类选项（`--solver`、`--mat` 等）仅适用于 `.cas.h5` 文件。
 
