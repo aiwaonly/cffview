@@ -49,12 +49,12 @@ cffview <file> [options]
 | `--plotdata` | Visualise the data interactively with PyVista (may not work, depending on `vtkFLUENTCFFReader`) |
 | `-t`, `--tui` | Browse the parsed settings in a terminal UI instead of printing them |
 | `--solver` | Solver type, time, dimension, precision, turbulence model, energy, radiation, gravity, ... |
-| `--mat [TYPE ...]`, `--materials` | Material properties grouped by material type (`fluid` / `solid`); filters match a material type or a material name (e.g. `--mat fluid`, `--mat air`) |
-| `--bd [TYPE ...]`, `--boundary` | Boundary condition settings; filters match a boundary type (`vi` for `velocity-inlet`, whole word for single-word types) or a zone name (e.g. `--bd vi wall po`, `--bd shadow`) |
+| `--mat [TYPE_OR_KEYWORDS ...]`, `--materials` | Material properties grouped by material type (`fluid` / `solid`); filters match a material type or a material name (e.g. `--mat fluid`, `--mat air`) |
+| `--bd [TYPE_OR_KEYWORDS ...]`, `--boundary` | Boundary condition settings; filters match a boundary type (`vi` for `velocity-inlet`, whole word for single-word types) or a zone name (e.g. `--bd vi wall po`, `--bd shadow`) |
 | `--interfaces` | Mesh interfaces settings |
 | `--ne`, `--named-expressions` | Named expressions |
 | `--cff`, `--custom-field-functions` | Custom field functions |
-| `--units [KEYWORD ...]` | Show changed units (filtered by one or more keywords; empty means default SI units) |
+| `--units [KEYWORDS ...]` | Show changed units (filtered by one or more keywords; empty means default SI units) |
 | `--solution` | Solution methods and controls |
 | `--rd`, `--report-definitions` | Report definitions |
 | `--residuals` | Residual settings |
@@ -71,8 +71,8 @@ cffview <file> [options]
 | `--xy-plot` | Graphics xy-plot settings |
 | `--scene` | Graphics scene settings |
 | `--parameters` | Input / output parameters |
-| `--save` | Save the output to `file_name.json` (if `file_name` not specified, it is the same as input file) |
-| `--plot [out\|xy\|dat]` | Plot a data file; without `TYPE`, infer from the file extension |
+| `--save [OUTPUT_FILE_NAME]` | Save the output to `OUTPUT_FILE_NAME.json` (if `OUTPUT_FILE_NAME` not specified, it is the same as input file) |
+| `--plot [out\|xy\|dat]` | Plot a data file; without `FILE_TYPE`, infer from the file extension |
 
 Multiple flags can be combined freely. Case settings flags (`--solver`, `--mat`, etc.) apply to `.cas.h5` files only.
 
