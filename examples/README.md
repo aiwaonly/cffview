@@ -6,7 +6,7 @@ group of a real Ansys Fluent `.cas.h5` case (dumped with
 `cffview --extract`); the `*.xy` / `*.out` files are Fluent export data for
 the plotting paths.
 
-> [!NOTE]
+> [!IMPORTANT]
 > Only tested with Ansys Fluent 25R2.
 
 ## Scheme files (`*.scm`)
@@ -46,7 +46,7 @@ readers in `src/cffview/reader.py` parse these into readable settings:
 
 | File | cffview option | Contents |
 |---|---|---|
-| `1p-ps40.xy` | `--plot xy` | Fluent XY-plot export (title, axis titles, per-curve data) |
+| `temperature.xy` | `--plot xy` | Fluent XY-plot export (title, axis titles, per-curve data) |
 | `mass-rfile.out` | `--plot out` | Fluent report output file (report definitions + data) |
 
 ## How they were generated
@@ -68,4 +68,4 @@ individual readers.
 - Each reader in `reader.py` can be exercised standalone with a synthetic
   `CaseTexts`, e.g. `_read_units(CaseTexts(cortex=open('unit-table.scm').read()))`
 - The plot paths accept the export files directly:
-  `cffview examples/1p-ps40.xy --plot` or `cffview examples/mass-rfile.out --plot`
+  `cffview examples/temperature.xy --plot` or `cffview examples/mass-rfile.out --plot`
