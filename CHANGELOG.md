@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Adjust the order of arguments in help text.
+
 ## [v0.6.2] - 2026-12-16
 
 ### Added

@@ -224,70 +224,75 @@ class ToDictMixin:
 
     def _filter_sources(self, data: dict[str, str]) -> None:
         """Drop ``source_terms`` when the ``sources`` switch is off."""
-        if data.get('sources') == '#f':
-            data.pop('source_terms', None)
+        if isinstance(self, Fluid | Solid):
+            if data.get('sources') == '#f':
+                data.pop('source_terms', None)
 
     def _filter_porous(self, data: dict[str, str]) -> None:
-        if data.get('porous') == '#f':
-            for f in fields(self):
-                if f.metadata.get('group') == 'porous-zone':
-                    data.pop(f.name, None)
-        else:
-            match data.get('dir_spec_cond'):
-                # TODO
-                case BoundaryEnums.DIR_SPEC_COND.CARTESIAN:
-                    ...
-                case BoundaryEnums.DIR_SPEC_COND.CONICAL:
-                    ...
-                case BoundaryEnums.DIR_SPEC_COND.CURVILINEAR_COORDINATE_SYSTEM:
-                    ...
+        if isinstance(self, Fluid):
+            if data.get('porous') == '#f':
+                for f in fields(self):
+                    if f.metadata.get('group') == 'porous-zone':
+                        data.pop(f.name, None)
+            else:
+                match data.get('dir_spec_cond'):
+                    # TODO
+                    case BoundaryEnums.DIR_SPEC_COND.CARTESIAN:
+                        ...
+                    case BoundaryEnums.DIR_SPEC_COND.CONICAL:
+                        ...
+                    case BoundaryEnums.DIR_SPEC_COND.CURVILINEAR_COORDINATE_SYSTEM:
+                        ...
 
     def _filter_velocity_spec(self, data: dict[str, str]) -> None:
-        match data.get('velocity_spec'):
-            case BoundaryEnums.VELOCITY_SPEC.MAGNITUDE_AND_DIRECTION:
-                data.pop('u', None)
-                data.pop('v', None)
-                data.pop('w', None)
-            case BoundaryEnums.VELOCITY_SPEC.COMPONENTS:
-                data.pop('ni', None)
-                data.pop('nj', None)
-                data.pop('nk', None)
-            case BoundaryEnums.VELOCITY_SPEC.MAGNITUDE_NORMAL_TO_BOUNDARY:
-                for key in ('coordinate_system', 'ni', 'nj', 'nk', 'u', 'v', 'w'):
-                    data.pop(key, None)
+        if isinstance(self, VelocityInlet):
+            match data.get('velocity_spec'):
+                case BoundaryEnums.VELOCITY_SPEC.MAGNITUDE_AND_DIRECTION:
+                    data.pop('u', None)
+                    data.pop('v', None)
+                    data.pop('w', None)
+                case BoundaryEnums.VELOCITY_SPEC.COMPONENTS:
+                    data.pop('ni', None)
+                    data.pop('nj', None)
+                    data.pop('nk', None)
+                case BoundaryEnums.VELOCITY_SPEC.MAGNITUDE_NORMAL_TO_BOUNDARY:
+                    for key in ('coordinate_system', 'ni', 'nj', 'nk', 'u', 'v', 'w'):
+                        data.pop(key, None)
 
     def _filter_turbulence(self, data: dict[str, str]) -> None:
         """Keep only the turbulence parameters relevant to the active turbulence model."""
-        turb_model = self._turb_model
-        if turb_model in ('inviscid', 'lam'):
-            for key in (
-                'ke_spec', 'turb_intensity', 'turb_length_scale',
-                'turb_hydraulic_diam', 'turb_viscosity_ratio',
-                'rough_bc', 'roughness_height', 'roughness_const',
-            ):
-                data.pop(key, None)
-        else:
-            match data.get('ke_spec'):
-                case BoundaryEnums.KE_SPEC.INTENSITY_AND_LENGTH_SCALE:
-                    data.pop('turb_viscosity_ratio', None)
-                    data.pop('turb_hydraulic_diam', None)
-                case BoundaryEnums.KE_SPEC.INTENSITY_AND_VISCOSITY_RATIO:
-                    data.pop('turb_length_scale', None)
-                    data.pop('turb_hydraulic_diam', None)
-                case BoundaryEnums.KE_SPEC.INTENSITY_AND_HYDRAULIC_DIAMETER:
-                    data.pop('turb_length_scale', None)
-                    data.pop('turb_viscosity_ratio', None)
+        if isinstance(self, VelocityInlet | MassFlowInlet | PressureInlet | PressureOutlet | PressureFarField):
+            turb_model = self._turb_model
+            if turb_model in ('inviscid', 'lam'):
+                for key in (
+                    'ke_spec', 'turb_intensity', 'turb_length_scale',
+                    'turb_hydraulic_diam', 'turb_viscosity_ratio',
+                    'rough_bc', 'roughness_height', 'roughness_const',
+                ):
+                    data.pop(key, None)
+            else:
+                match data.get('ke_spec'):
+                    case BoundaryEnums.KE_SPEC.INTENSITY_AND_LENGTH_SCALE:
+                        data.pop('turb_viscosity_ratio', None)
+                        data.pop('turb_hydraulic_diam', None)
+                    case BoundaryEnums.KE_SPEC.INTENSITY_AND_VISCOSITY_RATIO:
+                        data.pop('turb_length_scale', None)
+                        data.pop('turb_hydraulic_diam', None)
+                    case BoundaryEnums.KE_SPEC.INTENSITY_AND_HYDRAULIC_DIAMETER:
+                        data.pop('turb_length_scale', None)
+                        data.pop('turb_viscosity_ratio', None)
 
     def _filter_flow_spec(self, data: dict[str, str]) -> None:
-        match data.get('flow_spec'):
-            case BoundaryEnums.FLOW_SPEC.MASS_FLOW_RATE:
-                data.pop('mass_flux', None)
-                data.pop('mass_flux_ave', None)
-            case BoundaryEnums.FLOW_SPEC.MASS_FLUX:
-                data.pop('mass_flow', None)
-                data.pop('mass_flux_ave', None)
-            case BoundaryEnums.FLOW_SPEC.MASS_FLUX_WITH_AVERAGE_MASS_FLUX:
-                data.pop('mass_flow', None)
+        if isinstance(self, MassFlowInlet | MassFlowOutlet):
+            match data.get('flow_spec'):
+                case BoundaryEnums.FLOW_SPEC.MASS_FLOW_RATE:
+                    data.pop('mass_flux', None)
+                    data.pop('mass_flux_ave', None)
+                case BoundaryEnums.FLOW_SPEC.MASS_FLUX:
+                    data.pop('mass_flow', None)
+                    data.pop('mass_flux_ave', None)
+                case BoundaryEnums.FLOW_SPEC.MASS_FLUX_WITH_AVERAGE_MASS_FLUX:
+                    data.pop('mass_flow', None)
 
     def _filter_direction_spec(self, data: dict[str, str]) -> None:
         """Filter direction_spec and corresponding coordinate_system."""
@@ -309,13 +314,14 @@ class ToDictMixin:
                     ...
 
     def _filter_reverse_flow(self, data: dict[str, str]) -> None:
-        if data.get('prevent_reverse_flow') == '#t':
-            for key in (
-                'frame_of_reference', 'direction_spec', 'p_backflow_spec_gen',
-                'ke_spec', 'turb_intensity', 'turb_length_scale', 'turb_hydraulic_diam', 'turb_viscosity_ratio',
-                't0',
-            ):
-                data.pop(key, None)
+        if isinstance(self, PressureInlet | PressureOutlet):
+            if data.get('prevent_reverse_flow') == '#t':
+                for key in (
+                    'frame_of_reference', 'direction_spec', 'p_backflow_spec_gen',
+                    'ke_spec', 'turb_intensity', 'turb_length_scale', 'turb_hydraulic_diam', 'turb_viscosity_ratio',
+                    't0',
+                ):
+                    data.pop(key, None)
 
     def _filter_radiation(self, data: dict[str, str]) -> None:
         """Map radiation codes and drop radiation fields when no radiation model is active."""
@@ -332,32 +338,33 @@ class ToDictMixin:
                     data.pop(f.name, None)
 
     def _filter_thermal_bc(self, data: dict[str, str]) -> None:
-        match data.get('thermal_bc'):
-            case BoundaryEnums.THERMAL_BC.TEMPERATURE:
-                for key in ('q', 'h', 'tinf', 'ex_emiss', 'trad'):
-                    data.pop(key, None)
-            case BoundaryEnums.THERMAL_BC.HEAT_FLUX:
-                for key in ('t', 'h', 'tinf', 'ex_emiss', 'trad'):
-                    data.pop(key, None)
-            case BoundaryEnums.THERMAL_BC.CONVECTION:
-                for key in ('q', 't', 'ex_emiss', 'trad'):
-                    data.pop(key, None)
-            case BoundaryEnums.THERMAL_BC.COUPLED | BoundaryEnums.THERMAL_BC.VIA_SYSTEM_COUPLING:
-                for key in ('q', 't', 'h', 'tinf', 'ex_emiss', 'trad'):
-                    data.pop(key, None)
-            case BoundaryEnums.THERMAL_BC.RADIATION:
-                for key in ('q', 't', 'h', 'tinf'):
-                    data.pop(key, None)
-            case BoundaryEnums.THERMAL_BC.MIXED:
-                for key in ('q', 't'):
-                    data.pop(key, None)
+        if isinstance(self, Wall):
+            match data.get('thermal_bc'):
+                case BoundaryEnums.THERMAL_BC.TEMPERATURE:
+                    for key in ('q', 'h', 'tinf', 'ex_emiss', 'trad'):
+                        data.pop(key, None)
+                case BoundaryEnums.THERMAL_BC.HEAT_FLUX:
+                    for key in ('t', 'h', 'tinf', 'ex_emiss', 'trad'):
+                        data.pop(key, None)
+                case BoundaryEnums.THERMAL_BC.CONVECTION:
+                    for key in ('q', 't', 'ex_emiss', 'trad'):
+                        data.pop(key, None)
+                case BoundaryEnums.THERMAL_BC.COUPLED | BoundaryEnums.THERMAL_BC.VIA_SYSTEM_COUPLING:
+                    for key in ('q', 't', 'h', 'tinf', 'ex_emiss', 'trad'):
+                        data.pop(key, None)
+                case BoundaryEnums.THERMAL_BC.RADIATION:
+                    for key in ('q', 't', 'h', 'tinf'):
+                        data.pop(key, None)
+                case BoundaryEnums.THERMAL_BC.MIXED:
+                    for key in ('q', 't'):
+                        data.pop(key, None)
 
-        if data.get('planar_conduction') == '#f':
-            data.pop('shell_conduction', None)
-        else:
-            data.pop('d', None)
-            data.pop('q_dot', None)
-            data.pop('material', None) if isinstance(self, Wall) else None
+            if data.get('planar_conduction') == '#f':
+                data.pop('shell_conduction', None)
+            else:
+                data.pop('d', None)
+                data.pop('q_dot', None)
+                data.pop('material', None) if isinstance(self, Wall) else None
 
     def _filter_fan(self, data: dict[str, str]) -> None:
         if isinstance(self, Fan):

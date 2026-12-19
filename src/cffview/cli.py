@@ -70,9 +70,9 @@ def main() -> None:
         "--mat", "--materials",
         nargs="*",
         default=False,
-        metavar="TYPE",
+        metavar="TYPE_OR_KEYWORDS",
         help=(
-            "show materials settings, optionally filtered by material type "
+            "show materials settings, optionally filtered by material type or keywords "
             "(e.g. --mat fluid solid; empty means no filtering)"
         ),
     )
@@ -80,9 +80,9 @@ def main() -> None:
         "--bd", "--boundary",
         nargs="*",
         default=False,
-        metavar="TYPE",
+        metavar="TYPE_OR_KEYWORDS",
         help=(
-            "show boundary settings, optionally filtered by boundary type "
+            "show boundary settings, optionally filtered by boundary type or keywords "
             "(e.g. --bd vi wall po; empty means no filtering)"
         ),
     )
@@ -90,7 +90,7 @@ def main() -> None:
         "--units",
         nargs="*",
         default=False,
-        metavar="KEYWORD",
+        metavar="KEYWORDS",
         help="show changed units(default SI), optionally filtered by one or more keywords",
     )
     parser.add_argument(
@@ -105,13 +105,35 @@ def main() -> None:
         nargs="?",
         const=True,
         default=False,
-        metavar="TYPE",
+        metavar="FILE_TYPE",
         help=(
             "plot data file; TYPE is one of 'out', 'xy', 'dat' (inferred from the "
             "file extension when omitted); a file path may be given instead of "
             "TYPE (e.g. --plot data.xy)"
         ),
     )
+
+    # adjust the order of arguments in help text
+    _actions = parser._actions
+    options_group_actions = parser._action_groups[1]._group_actions
+    for a in _actions:
+        if "--mat" in a.option_strings:
+            mat_action = a
+        elif "--bd" in a.option_strings:
+            bd_action = a
+        elif "--units" in a.option_strings:
+            units_action = a
+        elif "--solver" in a.option_strings:
+            solver_action = a
+        elif "--cff" in a.option_strings:
+            cff_action = a
+    for actions in (_actions, options_group_actions):
+        actions.remove(mat_action)
+        actions.insert(actions.index(solver_action) + 1, mat_action)
+        actions.remove(bd_action)
+        actions.insert(actions.index(mat_action) + 1, bd_action)
+        actions.remove(units_action)
+        actions.insert(actions.index(cff_action) + 1, units_action)
 
     args = parser.parse_args()
 
