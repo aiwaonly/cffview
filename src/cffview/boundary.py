@@ -18,8 +18,10 @@ together with:
 """
 
 from enum import StrEnum
-from typing import Callable
+from typing import Any, Callable, TypeVar, cast
 from dataclasses import dataclass, field, fields
+
+T = TypeVar('T')
 
 type BoundaryType = (
     Fluid | Solid |
@@ -40,6 +42,8 @@ class _CodeEnum(StrEnum):
     patterns), while ``member.code`` carries the numeric code from the case
     file. Use :meth:`from_code` to translate a raw code to its label.
     """
+
+    code: str
 
     def __new__(cls, code: str, label: str):
         obj = str.__new__(cls, label)
@@ -147,11 +151,11 @@ class BoundaryEnums:
 
 
 class BoundaryFactory:
-    _REGISTRY: dict[str, BoundaryType] = {}
+    _REGISTRY: dict[str, Any] = {}
 
     @classmethod
-    def register(cls, type_name: str) -> Callable[[BoundaryType], BoundaryType]:
-        def decorator(subclass: BoundaryType) -> BoundaryType:
+    def register(cls, type_name: str) -> Callable[[T], T]:
+        def decorator(subclass: T) -> T:
             cls._REGISTRY[type_name] = subclass
             return subclass
         return decorator
@@ -333,7 +337,7 @@ class ToDictMixin:
                 data.pop('in_emiss', None)
         else:
             data.pop('radiating', None)
-            for f in fields(self):
+            for f in fields(cast(Any, self)):
                 if f.metadata.get('group') == 'radiation':
                     data.pop(f.name, None)
 
@@ -390,7 +394,7 @@ class ToDictMixin:
     def _group_by_category(self, data: dict[str, str]) -> dict:
         """Group a flat boundary dict into category sub-dicts (momentum / thermal / radiation / ...)"""
         result: dict = {'id_': data['id_']}
-        for f in fields(self):
+        for f in fields(cast(Any, self)):
             key_name = f.name
             if key_name in data.keys() and key_name not in ('name', 'id_'):
                 group = f.metadata.get('group')
@@ -407,7 +411,7 @@ class ToDictMixin:
         return self._group_by_category(data)
 
 
-def grouped(group: str, default: str = '') -> str:
+def grouped(group: str, default: str = '') -> Any:
     """Field factory that tags a boundary attribute with its category group."""
     return field(default=default, metadata={'group': group})
 

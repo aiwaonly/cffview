@@ -68,9 +68,9 @@ DISCRETIZATION_SCHEME = {
 
 TURB_MODEL_KEYS = (
     'rp-lam?', 'rp-ke?', 'rp-kw?', 'rp-sa?', 'sg-rsm?',
-    'rp-les?', 'rp-des?', 'rp-kklw', 'rp-v2f?',
+    'rp-les?', 'rp-des?', 'rp-kklw?', 'rp-v2f?',
 )
-type TurbModel = Literal['lam', 'ke', 'kw', 'sa', 'rsm', 'les', 'des', 'kklw', 'v2f']
+type TurbModel = Literal['inviscid', 'lam', 'ke', 'kw', 'sa', 'rsm', 'les', 'des', 'kklw', 'v2f']
 
 RADIATION_MODEL_KEYS = ('sg-rosseland?', 'sg-p1?', 'sg-dtrm?', 'sg-s2s?', 'sg-disco?')
 type RadiationModel = Literal['rosseland', 'p1', 'dtrm', 's2s', 'disco']
@@ -140,7 +140,7 @@ def _get_radiation_model(general: str) -> RadiationModel | Literal['off']:
 def _get_multi_phase_model(general: str) -> Literal['off', 'vof', 'mixture', 'eulerian', 'wetsteam']:
     """Return the multi-phase model: ``'off'``, ``'vof'``, ``'mixture'``, ``'eulerian'`` or ``'wetsteam'``."""
     if (mphase_model := _parse_case_config(general)['sg-mphase?']) != '#f':
-        mphase_model_map = {
+        mphase_model_map: dict[str, Literal['vof', 'mixture', 'eulerian']] = {
             'vof': 'vof',
             'drift-flux': 'mixture',
             'multi-fluid': 'eulerian',
@@ -188,7 +188,7 @@ def _get_reference_values(general: str) -> dict[str, str]:
 
 
 @lru_cache()
-def _get_flow_scheme(general: str) -> Literal['Coupled', 'SIMPLE', 'SIMPLEC', 'PISO']:
+def _get_flow_scheme(general: str) -> str:
     return DISCRETIZATION_SCHEME[re.search(r'\(flow/scheme\s+(\d+)\)', general).group(1)]
 
 
