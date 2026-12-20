@@ -1,8 +1,9 @@
 """Interactive PyVista visualisation of Fluent meshes and data.
 
 :class:`MeshPlotter` shows the geometry of a ``.cas.h5`` / ``.msh.h5`` file,
-while :class:`DataPlotter` visualises cell data from a ``.dat.h5`` file with
-variable switching, opacity and clip-plane widgets.
+while :class:`DataPlotter` visualises solution data from a ``.cas.h5`` file
+with its companion ``.dat.h5`` file, with variable switching, opacity and
+clip-plane widgets.
 """
 
 import sys

@@ -72,7 +72,7 @@ cffview <file> [options]
 | `--scene` | Graphics scene settings |
 | `--parameters` | Input / output parameters |
 | `--save [OUTPUT_FILE_NAME]` | Save the output to `OUTPUT_FILE_NAME.json` (if `OUTPUT_FILE_NAME` not specified, it is the same as input file) |
-| `--plot [out\|xy\|dat]` | Plot a data file; without `FILE_TYPE`, infer from the file extension |
+| `--plot [TYPE_OR_FILE]` | Plot a data file. `TYPE_OR_FILE` is one of `out` / `xy` / `dat`, or the path to the data file (e.g. `--plot data.xy`); when omitted, the type is inferred from the file extension |
 
 Multiple flags can be combined freely. Case settings flags (`--solver`, `--mat`, etc.) apply to `.cas.h5` files only.
 
@@ -120,9 +120,9 @@ The parsed settings are shown in a terminal UI instead of being printed: the cas
 | `↑` / `↓` | Move in the tree |
 | `enter` | Select the entry: expands / collapses it when it has children, shows it on the right when it is a leaf |
 | `space` | Expand or collapse the selected entry |
-| `shift+←` / `shift+→` | Go to the parent / first child |
-| `shift+↑` / `shift+↓` | Previous / next sibling |
-| `shift+space` | Expand or collapse all entries |
+| `shift+←` / `shift+→` | Go to the parent / the parent's next sibling |
+| `shift+↑` / `shift+↓` | Previous / next sibling (at the edge: the parent / the parent's next sibling) |
+| `shift+space` | Expand or collapse all siblings |
 | `pageup` / `pagedown`, `home` / `end` | Scroll the focused pane |
 | `d` | Toggle the dark / light theme |
 | `q` | Quit |

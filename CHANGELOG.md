@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Add Fan boundary settings.
+- Add Fan boundary settings and polynomial property parsing.
 
 ### Fixed
 
@@ -35,7 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `--bd` output is now grouped by boundary name (`{"fluid-air": {...}, "inlet-air": {...}}`)
+- `--bd` output is now grouped by boundary type and keyed by boundary name (`{"velocity-inlet": {"inlet-air": {...}}}`)
 
 ## [v0.5.3] - 2026-09-30
 

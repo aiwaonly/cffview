@@ -66,6 +66,6 @@ individual readers.
 ## Using them for development
 
 - Each reader in `reader.py` can be exercised standalone with a synthetic
-  `CaseTexts`, e.g. `_read_units(CaseTexts(cortex=open('unit-table.scm').read()))`
+  `CaseTexts`, e.g. `_read_units(CaseTexts('', '', open('unit-table.scm').read()))`
 - The plot paths accept the export files directly:
   `cffview examples/temperature.xy --plot` or `cffview examples/mass-rfile.out --plot`

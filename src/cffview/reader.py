@@ -110,7 +110,7 @@ def _parse_case_config(general: str) -> dict[str, str]:
 
 @lru_cache()
 def _get_turb_model(general: str) -> TurbModel | None:
-    """Return the turbulence model name (``ke``, ``kw``, ...), or None if unknown."""
+    """Return the turbulence model (``inviscid``, ``lam``, ``ke``, ...), or None if unknown."""
     kvs = _parse_case_config(general)
     if kvs['rp-visc?'] == '#f':
         return 'inviscid'
@@ -138,7 +138,7 @@ def _get_radiation_model(general: str) -> RadiationModel | Literal['off']:
 
 @lru_cache()
 def _get_multi_phase_model(general: str) -> Literal['off', 'vof', 'mixture', 'eulerian', 'wetsteam']:
-    """Return ``'#f'`` or multi-phase model(vof, drift-flux(mixture), multi-fluid(eulerian))."""
+    """Return the multi-phase model: ``'off'``, ``'vof'``, ``'mixture'``, ``'eulerian'`` or ``'wetsteam'``."""
     if (mphase_model := _parse_case_config(general)['sg-mphase?']) != '#f':
         mphase_model_map = {
             'vof': 'vof',

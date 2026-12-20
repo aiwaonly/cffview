@@ -66,7 +66,7 @@ cffview <文件> [选项]
 | `--scene` | 后处理场景设置 |
 | `--parameters` | 输入/输出参数 |
 | `--save [OUTPUT_FILE_NAME]` | 将输出保存为 `OUTPUT_FILE_NAME.json` (`OUTPUT_FILE_NAME`可选，默认与输入文件相同) |
-| `--plot [out\|xy\|dat]` | 绘制数据文件；不带 `FILE_TYPE` 时按文件扩展名推断 |
+| `--plot [TYPE_OR_FILE]` | 绘制数据文件。`TYPE_OR_FILE` 可为 `out` / `xy` / `dat`，也可直接是数据文件路径（如 `--plot data.xy`）；省略时按文件扩展名推断类型 |
 
 多个选项可以自由组合。算例设置类选项（`--solver`、`--mat` 等）仅适用于 `.cas.h5` 文件。
 
@@ -113,9 +113,9 @@ cffview case.cas.h5 --tui
 | `↑` / `↓` | 在树中上下移动 |
 | `enter` | 选中条目：有子节点时展开 / 折叠，叶子节点则显示在右侧 |
 | `space` | 展开或折叠选中条目 |
-| `shift+←` / `shift+→` | 跳到父节点 / 第一个子节点 |
-| `shift+↑` / `shift+↓` | 上一个 / 下一个同级节点 |
-| `shift+space` | 展开或折叠全部条目 |
+| `shift+←` / `shift+→` | 跳到父节点 / 父节点的下一个兄弟节点 |
+| `shift+↑` / `shift+↓` | 上一个 / 下一个兄弟节点（到边界时跳到父节点 / 父节点的下一个兄弟节点） |
+| `shift+space` | 展开或折叠当前节点的全部兄弟节点 |
 | `pageup` / `pagedown`、`home` / `end` | 滚动当前获得焦点的面板 |
 | `d` | 切换深色 / 浅色主题 |
 | `q` | 退出 |

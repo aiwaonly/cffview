@@ -18,18 +18,18 @@ together with:
 """
 
 from enum import StrEnum
-from typing import Callable, Union
+from typing import Callable
 from dataclasses import dataclass, field, fields
 
-type BoundaryType = Union[
-    Fluid, Solid,
-    VelocityInlet, MassFlowInlet, PressureInlet, PressureFarField, IntakeFan, InletVent,
-    PressureOutlet, MassFlowOutlet, Outflow, ExhaustFan, OutletVent,
-    Wall, Interior, PorousJump, Fan, Radiator,
-    Interface, Overset,
-    Symmetry, Axis, Periodic,
-    NotImplementedBoundary,
-]
+type BoundaryType = (
+    Fluid | Solid |
+    VelocityInlet | MassFlowInlet | PressureInlet | PressureFarField | IntakeFan | InletVent |
+    PressureOutlet | MassFlowOutlet | Outflow | ExhaustFan | OutletVent |
+    Wall | Interior | PorousJump | Fan | Radiator |
+    Interface | Overset |
+    Symmetry | Axis | Periodic |
+    NotImplementedBoundary
+)
 
 
 class _CodeEnum(StrEnum):
@@ -218,7 +218,7 @@ class BoundaryFactory:
 
 class ToDictMixin:
     def _map_consts(self, data: dict[str, str]) -> None:
-        """Replace numeric codes with readable strings via :class:`BoundaryConsts`."""
+        """Replace numeric codes with readable strings via :class:`BoundaryEnums`."""
         for key in filter(lambda k: k.upper() in BoundaryEnums.__dict__, data.keys()):
             data[key] = BoundaryEnums[key].from_code(data[key]) or 'unknown'
 
@@ -324,7 +324,7 @@ class ToDictMixin:
                     data.pop(key, None)
 
     def _filter_radiation(self, data: dict[str, str]) -> None:
-        """Map radiation codes and drop radiation fields when no radiation model is active."""
+        """Drop radiation fields that do not apply to the active radiation model."""
         rad_model = self._rad_model
         if rad_model != 'off':
             if data.get('t_b_b_spec') == BoundaryEnums.T_B_B_SPEC.BOUNDARY_TEMPERATURE:

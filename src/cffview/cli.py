@@ -39,7 +39,7 @@ def main() -> None:
 
     ARGUMENTS = [
         (("--version",), "show the version of the .h5 file"),
-        (("--extract",), "extract cas.h5 general and boundary string to files"),
+        (("--extract",), "extract cas.h5 general, boundary and cortex strings to files"),
         (("--plotmesh",), "show mesh using pyvista"),
         (("--plotdata",), "plot data using pyvista"),
         (("-t", "--tui",), "show cffview TUI"),
@@ -107,9 +107,9 @@ def main() -> None:
         default=False,
         metavar="FILE_TYPE",
         help=(
-            "plot data file; TYPE is one of 'out', 'xy', 'dat' (inferred from the "
+            "plot data file; FILE_TYPE is one of 'out', 'xy', 'dat' (inferred from the "
             "file extension when omitted); a file path may be given instead of "
-            "TYPE (e.g. --plot data.xy)"
+            "FILE_TYPE (e.g. --plot data.xy)"
         ),
     )
 
