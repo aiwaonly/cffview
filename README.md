@@ -136,6 +136,8 @@ Clicking an entry selects it, and toggles it as well when it has children; eithe
 cffview case.cas.h5 --gui
 ```
 
+<img width="1503" height="989" alt="image" src="https://github.com/user-attachments/assets/daa7c725-78d3-46ea-926e-bb129375a856" />
+
 The parsed settings can also be shown in a Tkinter GUI window with the same layout as the TUI: the case structure as a tree on the left and the selected entry as 4-space JSON on the right. The key bindings are the same as the TUI table above.
 
 ### Demo
