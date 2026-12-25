@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.7.0] - 2026-12-25
+
 ### Added
 
-- `-g` / `--gui` to browse the parsed settings in a Tkinter window with the same layout and key bindings as the TUI.
+- `-g` / `--gui` to browse the parsed settings in a Tkinter GUI window with the same layout and key bindings as the TUI.
 
 ### Changed
 
