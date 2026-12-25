@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `-g` / `--gui` to browse the parsed settings in a Tkinter window with the same layout and key bindings as the TUI.
+
 ### Changed
 
 - Adjust the order of arguments in help text.

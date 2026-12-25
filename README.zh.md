@@ -42,6 +42,7 @@ cffview <文件> [选项]
 | `--plotmesh` | 使用 PyVista 交互式显示网格 |
 | `--plotdata` | 使用 PyVista 以交互方式绘制计算结果（可能无法打开数据文件，依赖 `vtkFLUENTCFFReader`） |
 | `-t`, `--tui` | 在 TUI 中浏览解析出的设置 |
+| `-g`, `--gui` | 在 GUI 中浏览解析出的设置 |
 | `--solver` | 求解器类型、时间类型、维度、精度、湍流模型、能量方程、辐射模型、重力等 |
 | `--mat [TYPE_OR_KEYWORDS ...]`, `--materials` | 材料属性（按材料类型 `fluid` / `solid` 分组）；参数可模糊匹配材料类型或材料名（如 `--mat fluid`、`--mat air`） |
 | `--bd [TYPE_OR_KEYWORDS ...]`, `--boundary` | 边界条件设置；参数可模糊匹配边界类型（`vi` 对应 `velocity-inlet`，单个词的边界类型用完整词）或边界名（如 `--bd vi wall po`、`--bd shadow`） |
@@ -121,6 +122,14 @@ cffview case.cas.h5 --tui
 | `q` | 退出 |
 
 点击条目即可选中，有子节点时同时展开 / 折叠；两个面板也支持鼠标滚轮滚动。
+
+### GUI
+
+```bash
+cffview case.cas.h5 --gui
+```
+
+解析出的设置也可以在 GUI 窗口中查看，布局与 TUI 相同：左侧是算例结构的树，右侧是选中条目的 4 空格缩进 JSON。快捷键与上面的 TUI 表格相同。
 
 ### 演示
 

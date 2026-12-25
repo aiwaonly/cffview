@@ -8,6 +8,7 @@ dispatches to :mod:`cffview.extract` (version / raw Scheme export),
 the CLI together; the actual work lives in the feature modules.
 """
 
+import os
 import glob
 import argparse
 
@@ -43,6 +44,7 @@ def main() -> None:
         (("--plotmesh",), "show mesh using pyvista"),
         (("--plotdata",), "plot data using pyvista"),
         (("-t", "--tui",), "show cffview TUI"),
+        (("-g", "--gui"), "show cffview GUI"),
         (("--solver",), "show solver settings"),
         (("--interfaces",), "show mesh interfaces settings"),
         (("--mesh",), "show mesh settings"),
@@ -210,7 +212,11 @@ def main() -> None:
 
             if getattr(args, 't', False) or getattr(args, 'tui', False):
                 from .tui import CFFViewTUI
-                app = CFFViewTUI(output, args.file_path.split("/")[-1])
+                app = CFFViewTUI(output, os.path.basename(args.file_path))
+                app.run()
+            elif getattr(args, 'g', False) or getattr(args, 'gui', False):
+                from .gui import CFFViewGUI
+                app = CFFViewGUI(output, os.path.basename(args.file_path))
                 app.run()
             else:
                 print_colored_dict(output)
