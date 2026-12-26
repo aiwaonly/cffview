@@ -5,7 +5,7 @@
 一个用于查看 Ansys Fluent `.cas.h5` / `.msh.h5` / `.dat.h5` 文件的命令行工具，**无需打开 Fluent**。
 
 - 直接从 HDF5 文件中读取求解器设置、材料、边界条件、离散格式等信息。
-- 使用 `--tui` 在终端 UI 中交互式浏览解析出的设置。
+- 使用 `--tui`/`--gui` 浏览解析出的设置。
 - 使用 [PyVista](https://pyvista.org) 可视化网格或计算结果。
 
 ## 安装
@@ -128,6 +128,8 @@ cffview case.cas.h5 --tui
 ```bash
 cffview case.cas.h5 --gui
 ```
+
+<img width="1503" height="989" alt="image" src="https://github.com/user-attachments/assets/8506c213-e728-42c8-8980-92fbe50adaa8" />
 
 解析出的设置也可以在 GUI 窗口中查看，布局与 TUI 相同：左侧是算例结构的树，右侧是选中条目的 4 空格缩进 JSON。快捷键与上面的 TUI 表格相同。
 
