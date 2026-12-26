@@ -202,7 +202,7 @@ class CFFViewGUI(tk.Tk):
 
         self.detail = tk.Text(
             self.detail_panel,
-            wrap='none',
+            wrap='word',
             state='disabled',
             borderwidth=0,
             highlightthickness=0,
@@ -217,14 +217,8 @@ class CFFViewGUI(tk.Tk):
         )
         self.detail_scrollbar.grid(row=0, column=1, sticky='ns')
         self.detail_scrollbar.grid_remove()
-        self.detail_xscrollbar = ttk.Scrollbar(
-            self.detail_panel, orient='horizontal', command=self.detail.xview
-        )
-        self.detail_xscrollbar.grid(row=1, column=0, sticky='ew')
-        self.detail_xscrollbar.grid_remove()
         self.detail.configure(
             yscrollcommand=self._scrollbar_callback(self.detail_scrollbar),
-            xscrollcommand=self._scrollbar_callback(self.detail_xscrollbar),
         )
 
         self.detail.configure(state='normal')
@@ -346,7 +340,6 @@ class CFFViewGUI(tk.Tk):
                 self.detail.insert('end', chunk, tag)
         self.detail.configure(state='disabled')
         self.detail.yview_moveto(0.0)
-        self.detail.xview_moveto(0.0)
 
     def _move_to(self, iid: str) -> None:
         if not iid:

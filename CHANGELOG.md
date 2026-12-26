@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- GUI detail text wraps long lines instead of overflowing horizontally, so the horizontal scrollbar is no longer needed.
+
 ## [v0.7.0] - 2026-12-25
 
 ### Added
