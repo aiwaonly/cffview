@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - GUI detail text wraps long lines instead of overflowing horizontally, so the horizontal scrollbar is no longer needed.
+- The GUI is now built with `maliang` instead of using ttk/sv-ttk widgets.
 
 ## [v0.7.0] - 2026-12-25
 

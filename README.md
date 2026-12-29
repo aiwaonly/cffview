@@ -47,8 +47,8 @@ cffview <file> [options]
 | `--extract` | Dump raw Scheme settings to `general.scm` / `boundary.scm` / `cortex.scm` |
 | `--plotmesh` | Visualise the mesh interactively with PyVista |
 | `--plotdata` | Visualise the data interactively with PyVista (may not work, depending on `vtkFLUENTCFFReader`) |
-| `-t`, `--tui` | Browse the parsed settings in a terminal UI instead of printing them |
-| `-g`, `--gui` | Browse the parsed settings in a Tkinter GUI window|
+| `-t`, `--tui` | Browse the parsed settings in a terminal UI |
+| `-g`, `--gui` | Browse the parsed settings in a GUI window|
 | `--solver` | Solver type, time, dimension, precision, turbulence model, energy, radiation, gravity, ... |
 | `--mat [TYPE_OR_KEYWORDS ...]`, `--materials` | Material properties grouped by material type (`fluid` / `solid`); filters match a material type or a material name (e.g. `--mat fluid`, `--mat air`) |
 | `--bd [TYPE_OR_KEYWORDS ...]`, `--boundary` | Boundary condition settings; filters match a boundary type (`vi` for `velocity-inlet`, whole word for single-word types) or a zone name (e.g. `--bd vi wall po`, `--bd shadow`) |
@@ -138,7 +138,7 @@ cffview case.cas.h5 --gui
 
 <img width="1503" height="989" alt="image" src="https://github.com/user-attachments/assets/daa7c725-78d3-46ea-926e-bb129375a856" />
 
-The parsed settings can also be shown in a Tkinter GUI window with the same layout as the TUI: the case structure as a tree on the left and the selected entry as 4-space JSON on the right. The key bindings are the same as the TUI table above.
+The parsed settings can also be shown in a GUI window with the same layout as the TUI: the case structure as a tree on the left and the selected entry as 4-space JSON on the right. The key bindings are the same as the TUI table above.
 
 ### Demo
 
