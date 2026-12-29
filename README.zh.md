@@ -129,7 +129,7 @@ cffview case.cas.h5 --tui
 cffview case.cas.h5 --gui
 ```
 
-<img width="1503" height="989" alt="image" src="https://github.com/user-attachments/assets/8506c213-e728-42c8-8980-92fbe50adaa8" />
+<img width="1503" height="989" alt="image" src="https://github.com/user-attachments/assets/5e7e0d4e-b2f8-49bc-9d6e-b8d1d3a1e5b4" />
 
 解析出的设置也可以在 GUI 窗口中查看，布局与 TUI 相同：左侧是算例结构的树，右侧是选中条目的 4 空格缩进 JSON。快捷键与上面的 TUI 表格相同。
 
