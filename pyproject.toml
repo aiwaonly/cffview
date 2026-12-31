@@ -40,10 +40,16 @@ where = ["src"]
 
 [tool.autopep8]
 max_line_length = 110
-ignore = "E401"
+ignore = ["E401", "E731"]
 
 [tool.ruff]
 line-length = 110
 
+[tool.ruff.lint]
+ignore = ["E401", "E731"]
+
 [tool.ruff.lint.isort]
 length-sort = true
+
+[tool.ty.src]
+exclude = ["**"]

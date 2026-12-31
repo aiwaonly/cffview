@@ -114,10 +114,9 @@ def plot(file_path: str, out: bool = False, xy: bool = False, dat: bool = False)
     elif dat:
         plot_dat(file_path)
     else:
-        file_ext = file_path.split('.')[-1]
-        if file_ext == 'out':
+        if file_path.endswith('.out'):
             plot_out(file_path)
-        elif file_ext == 'xy':
+        elif file_path.endswith('.xy'):
             plot_xy(file_path)
         elif file_path.endswith('.dat.h5'):
             plot_dat(file_path)

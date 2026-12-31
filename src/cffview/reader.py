@@ -562,13 +562,13 @@ def _read_solution(texts: CaseTexts) -> dict[Literal['solution'], Any]:
             ur[0]: ur[1]
             for ur in re.findall(rf'\((.*)/{implicit_relax_prefix}relax\s+([\d.]+)\)', general)
         }
-        for eq in ('pressure', 'mom', 'temperature', 'k', 'omega', 'epsilon', 'turb-viscosity'):
+        for eq in ('pressure', 'mom', 'temperature', 'k', 'omega', 'epsilon'):
             data['controls'][eq] = implicit_relax_factor.get(eq, '')
         explicit_relax_factor = {
             ur[0]: ur[1]
             for ur in re.findall(rf'\((.*)/{explicit_relax_prefix}relax\s+([\d.]+)\)', general)
         }
-        for eq in ('density', 'body-force', 'disco'):
+        for eq in ('density', 'body-force', 'disco', 'turb-viscosity'):
             data['controls'][eq] = explicit_relax_factor.get(eq, '')
 
     turb_model = _get_turb_model(general)
@@ -954,7 +954,22 @@ def _read_graphics(texts: CaseTexts, graphics_type: str) -> dict[str, Any]:
                         'auto-range': auto_range_option.split('-')[-1],
                         'options': {option[0]: option[2] for option in options},
                     }
+                case ['plot-direction', plot_direction, *xyz_components]:
+                    data[name]['plot-direction'] = {
+                        'plot-direction': plot_direction,
+                        'components': {d[0]: d[2] for d in xyz_components}
+                    }
+                case ['axes', numbers, rules, log_scale, auto_scale, labels]:
+                    data[name]['axes'] = {
+                        numbers[0]: {n[0]: n[2] for n in numbers[1:]},
+                        rules[0]: {rule[0]: {r[0]: r[2] for r in rule[1:]} for rule in rules[1:]},
+                        log_scale[0]: {l[0]: l[2] for l in log_scale[1:]},
+                        auto_scale[0]: {a[0]: a[2] for a in auto_scale[1:]},
+                        labels[0]: {l[0]: l[2] for l in labels[1:]},
+                    }
                 case [property_name, *values] if property_name in ('scale', 'vector-opt', 'color-map', 'log-scale', 'auto-scale', 'labels'):
+                    data[name][property_name] = {value[0]: value[2] for value in values}
+                case [property_name, *values] if graphics_type == 'xy-plot' and property_name == 'options':
                     data[name][property_name] = {value[0]: value[2] for value in values}
                 case _:
                     continue
