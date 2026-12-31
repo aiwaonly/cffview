@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.7.2] - 2026-12-31
+
 ### Added
 
 - Read `plot-direction`, `axes`, and xy-plot `options` from graphics settings.
@@ -15,10 +17,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Read the `turb-viscosity` relaxation setting from the explicit relaxation controls.
 - Use explicit filename suffix checks when auto-detecting plot file types.
-
-### Changed
-
-- Ignore E731 in autopep8 and ruff, and exclude source files from ty checking.
 
 ## [v0.7.1] - 2026-12-29
 
